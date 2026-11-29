@@ -52,10 +52,44 @@ def version_satisfies(version: str, requirement: str) -> bool:
             return compare_versions(version, requirement[1:]) > 0
         elif requirement.startswith('<'):
             return compare_versions(version, requirement[1:]) < 0
-        elif requirement.startswith('=') or requirement.startswith('^') or requirement.startswith('~'):
-            # Basic prefix match
-            req_ver = requirement.lstrip('=^~')
-            return version.startswith(req_ver)
+        elif requirement.startswith('~'):
+            # Compatible release: ~2.10.0 means >=2.10.0 <2.11.0
+            # Strip the ~ and parse the reference version
+            ref = requirement[1:]  # Remove leading ~
+            ref_parts = normalize_version(ref).split('.')
+            if len(ref_parts) >= 2:
+                # Parse major.minor reference
+                try:
+                    ref_major = int(ref_parts[0])
+                    ref_minor = int(ref_parts[1])
+                    # Parse version to check
+                    ver_parts = normalize_version(version).split('.')
+                    ver_major = int(ver_parts[0]) if len(ver_parts) > 0 else 0
+                    ver_minor = int(ver_parts[1]) if len(ver_parts) > 1 else 0
+                    # Check: same major.minor, any patch
+                    return ver_major == ref_major and ver_minor == ref_minor
+                except (ValueError, IndexError):
+                    pass
+            return False
+        elif requirement.startswith('='):
+            return version == requirement[1:]
+        elif requirement.startswith('^'):
+            # Caret: ^2.10.0 means >=2.10.0 <3.0.0 (for non-pre-release)
+            # Strip the ^ and get the reference
+            ref = requirement[1:]  # Remove leading ^
+            ref_parts = normalize_version(ref).split('.')
+            if len(ref_parts) >= 1:
+                try:
+                    ref_major = int(ref_parts[0])
+                    # Parse version to check
+                    ver_parts = normalize_version(version).split('.')
+                    ver_major = int(ver_parts[0]) if len(ver_parts) > 0 else 0
+                    # Caret allows patch changes within the same major version
+                    # ^2.10.0 allows 2.10.x but not 3.0.0+
+                    return ver_major == ref_major
+                except (ValueError, IndexError):
+                    pass
+            return version == requirement
         return version == requirement
 
 
