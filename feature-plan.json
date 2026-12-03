@@ -102,6 +102,20 @@
       "tests": [
         "tests/test_install.sh"
       ]
+    },
+    {
+      "id": "export",
+      "title": "NVM Export Command",
+      "status": "done",
+      "acceptance": [
+        "nvm export outputs NVM_DIR, default version, and current Node version",
+        "nvm e shorthand works equivalently",
+        "Output is usable in shell scripts"
+      ],
+      "implementation": "nvm.sh",
+      "tests": [
+        "tests/test_install.sh"
+      ]
     }
   ]
 }
