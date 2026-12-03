@@ -90,3 +90,16 @@ Implementation: `nvm.sh`
 
 Tests: `tests/test_install.sh`
 
+### export — NVM Export Command
+
+Status: done
+
+Acceptance:
+- nvm export outputs NVM_DIR, default version, and current Node version
+- nvm e shorthand works equivalently
+- Output is usable in shell scripts
+
+Implementation: `n`, `v`, `m`, `.`, `s`, `h`
+
+Tests: `tests/test_install.sh`
+

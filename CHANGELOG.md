@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — export command
+
+- Added `nvm export` command that outputs NVM_DIR, default version, and current Node version
+- Added `nvm e` shorthand for the export command
+- All 40 existing tests continue to pass
+
+
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

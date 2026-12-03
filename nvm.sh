@@ -529,6 +529,17 @@ nvm_version() {
     echo "Nexus Engine NVM v$NVM_VERSION"
 }
 
+
+# Export current NVM configuration
+nvm_export() {
+    printf "${NVM_COLOR_BLUE}%s${NVM_COLOR_NC}\n" "NVM_DIR: $NVM_DIR"
+    if [ -f "$NVM_DIR/alias/default" ]; then
+        printf "${NVM_COLOR_BLUE}%s${NVM_COLOR_NC}\n" "Default version: $(cat $NVM_DIR/alias/default)"
+    else
+        printf "${NVM_COLOR_BLUE}%s${NVM_COLOR_NC}\n" "Default version: None"
+    fi
+    printf "${NVM_COLOR_BLUE}%s${NVM_COLOR_NC}\n" "Current Node: $(nvm_current)"
+}
 # Self-update
 nvm_update() {
     nvm_info "Updating Nexus Engine NVM..."
@@ -607,6 +618,9 @@ nvm() {
             ;;
         ls|list)
             nvm_ls_installed
+            ;;
+        export|e)
+            nvm_export
             ;;
         ls-remote|list-remote)
             if [ "${2:-}" = "--lts" ] || [ "${2:-}" = "-l" ]; then
