@@ -78,14 +78,39 @@ def version_satisfies(version: str, requirement: str) -> bool:
             # Strip the ^ and get the reference
             ref = requirement[1:]  # Remove leading ^
             ref_parts = normalize_version(ref).split('.')
-            if len(ref_parts) >= 1:
+            if len(ref_parts) >= 3:
                 try:
                     ref_major = int(ref_parts[0])
+                    ref_minor = int(ref_parts[1])
+                    ref_patch = int(ref_parts[2])
                     # Parse version to check
                     ver_parts = normalize_version(version).split('.')
                     ver_major = int(ver_parts[0]) if len(ver_parts) > 0 else 0
-                    # Caret allows patch changes within the same major version
-                    # ^2.10.0 allows 2.10.x but not 3.0.0+
+                    ver_minor = int(ver_parts[1]) if len(ver_parts) > 1 else 0
+                    ver_patch = int(ver_parts[2]) if len(ver_parts) > 2 else 0
+
+                    # Caret: ^X.Y.Z means >=X.Y.Z <X+1.0.0
+                    # Check 1: major must match
+                    if ver_major != ref_major:
+                        return False
+
+                    # Check 2: version must be >= X.Y.Z
+                    # i.e., minor > Y OR (minor == Y AND patch >= Z)
+                    # For major version 0: ^0.Y.Z means >=0.Y.Z <0.(Y+1).0
+                    # i.e., major==0 AND minor==Y exactly
+                    if ver_major == 0:
+                        return ver_minor == ref_minor
+                    else:
+                        # For major version > 0: minor > Y OR (minor == Y AND patch >= Z)
+                        return ver_minor > ref_minor or (ver_minor == ref_minor and ver_patch >= ref_patch)
+                except (ValueError, IndexError):
+                    pass
+            # Fallback for short references like ^2 or ^2.1
+            if len(ref_parts) >= 1:
+                try:
+                    ref_major = int(ref_parts[0])
+                    ver_parts = normalize_version(version).split('.')
+                    ver_major = int(ver_parts[0]) if len(ver_parts) > 0 else 0
                     return ver_major == ref_major
                 except (ValueError, IndexError):
                     pass
