@@ -281,6 +281,15 @@ test_lts_resolution() {
     fi
 }
 
+
+# Test: lts alias empty input
+test_lts_empty_alias() {
+    unset NVM_LOADED
+    . ./nvm.sh 2>/dev/null
+    # Test that nvm_resolve_lts_alias handles empty alias gracefully
+    result=$(nvm_resolve_lts_alias "" 2>/dev/null || echo "ERROR")
+    assert_equal "ERROR" "$result" "lts empty alias returns error"
+}
 # Test: version range resolution
 test_version_range_resolution() {
     unset NVM_LOADED
@@ -438,6 +447,7 @@ main() {
     test_nvm_ls_remote_lts
 
     test_lts_resolution
+    test_lts_empty_alias
     test_version_normalize
 
     test_version_range_resolution

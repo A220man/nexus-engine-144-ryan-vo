@@ -260,6 +260,13 @@ nvm_ls_remote_lts() {
 # Case-insensitive matching for LTS names
 nvm_resolve_lts_alias() {
     alias="$1"
+    
+    # Handle empty alias gracefully
+    if [ -z "$alias" ]; then
+        nvm_err "Version required. Usage: nvm resolve-lts-alias <alias>"
+        return 1
+    fi
+    
     # Handle lts/* explicitly - resolve to latest LTS
     if [ "$alias" = "lts/*" ]; then
         # Simple resolution: fetch latest LTS version
