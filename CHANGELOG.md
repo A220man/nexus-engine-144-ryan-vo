@@ -1,6 +1,25 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- nvm_resolve_lts_alias() now correctly resolves lts/* to latest LTS version
+  by using proper Node.js releases API parsing instead of grep -o "lts.*"
+  which was matching "lts":false from the API response.
+
+### Added
+- LTS alias resolution for nvm install and nvm use commands
+- Support for lts/* (latest LTS), lts/hydrogen (v18), lts/iron (v20),
+  lts/jod (v22), and other named LTS releases
+- LTS alias resolution in config files (.nvmrc, .node-version, package.json
+  engines.node)
+- Test for LTS alias resolution in test suite
 
 Partial code published for continued development. Known issues: STATUS.md.
 

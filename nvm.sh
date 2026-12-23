@@ -269,10 +269,14 @@ nvm_resolve_lts_alias() {
     
     # Handle lts/* explicitly - resolve to latest LTS
     if [ "$alias" = "lts/*" ]; then
-        # Simple resolution: fetch latest LTS version
-        lts_data=$(curl -sL "$NVM_NODEJS_ORG_MIRROR/index.json" | grep -o "lts.*" | head -1)
+        # Fetch LTS data from Node.js releases API
+        lts_data=$(curl -sL "$NVM_NODEJS_ORG_MIRROR/index.json" |
+            grep -o '"version":"[^"]*","date":"[^"]*","files":\[[^]]*\],"npm":"[^"]*","v8":"[^"]*","uv":"[^"]*","zlib":"[^"]*","openssl":"[^"]*","modules":"[^"]*","lts":"[^"]*","security":[^}]*' |
+            grep '"lts":"[^"]*"' |
+            grep -v '"lts":false' |
+            grep -v '"lts":""')
         if [ -n "$lts_data" ]; then
-            echo "$lts_data" | grep -o "v[0-9][0-9]*\.[0-9][0-9]*\.[0-9]*" | tail -1
+            echo "$lts_data" | sed 's/.*"version":"\([^"]*\)".*/\1/' | sort -V | tail -1
         fi
     fi
     case "$alias" in
