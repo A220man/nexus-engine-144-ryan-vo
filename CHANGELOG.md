@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -86,6 +90,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.1] - 2026-12-30
+
 ## [1.0.0] - 2026-10-23
 
 ### Added
@@ -116,6 +122,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Non-root installation
 - Downloads only from configurable official mirrors
 - No credentials or secrets in codebase
+
+## [1.12.1] - 2026-12-30
+
+### Added
+- Added nvm export/nvm e test coverage
+- All 32 tests pass (including 6 new export tests)
 
 ## [Unreleased]
 
